@@ -42,7 +42,7 @@ CREATE TABLE libros (
     id SERIAL PRIMARY KEY,
     titulo VARCHAR(50) NOT NULL,
     ano_publicacion DATE,
-    isbn VARCHAR(50) NOT NULL,
+    isbn VARCHAR(50) UNIQUE NOT NULL,
     num_pagina INT,
     id_autor INT NOT NULL,
     CONSTRAINT fk_libros_autores
@@ -57,7 +57,7 @@ CREATE TABLE libros (
 CREATE TABLE adquisiciones (
     id SERIAL PRIMARY KEY,
     id_libro INT NOT NULL,
-    fecha_hora TIMESTAMP NOT NULL,
+    fecha_hora TIMESTAMP NOT NULL DEFAULT NOW(),
     precio FLOAT NOT NULL,
     lugar VARCHAR(50),
     CONSTRAINT fk_adquisiciones_libros
